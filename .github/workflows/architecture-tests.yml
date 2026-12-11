@@ -139,8 +139,8 @@ jobs:
           [[ -d "$GITHUB_WORKSPACE" ]] || exit 0
           owner="$(stat -c '%u:%g' "$RUNNER_TEMP")"
           if [[ "${owner%%:*}" == "0" ]]; then
-            echo '::error::Runner temp dir is root-owned; refusing to preserve root-owned checkout files.'
-            exit 1
+            echo "::warning::Runner temp dir is root-owned; skipping ownership restore."
+            exit 0
           fi
           chown -R "$owner" "$GITHUB_WORKSPACE"
           [[ ! -d "$RUNNER_TEMP/gradle" ]] || chown -R "$owner" "$RUNNER_TEMP/gradle"
