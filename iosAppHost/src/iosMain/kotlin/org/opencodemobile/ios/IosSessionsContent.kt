@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Text
+import androidx.compose.material3.Surface
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -17,6 +18,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import org.jetbrains.compose.resources.stringResource
+import org.opencodemobile.design.system.LocalOpenCodeColors
 import org.opencodemobile.design.system.OpenCodeContext
 import org.opencodemobile.design.system.OpenCodeTheme
 import org.opencodemobile.design.system.resources.Res
@@ -108,21 +110,24 @@ private fun IosSessionContent(
         }
     }
     OpenCodeTheme(context = OpenCodeContext.Session) {
-        Column(modifier) {
-            TextButton(onClick = onBack) { Text(stringResource(Res.string.ui_back)) }
-            Text(session.title)
-            TranscriptScreen(
-                state = transcript,
-                modifier = Modifier.weight(1f),
-                abortState = abort,
-                onAbort = { runtime.transcript.abort() },
-            )
-            ComposerBar(
-                state = composer.copy(offline = offline),
-                onDraftChange = runtime.composer::updateDraft,
-                onSend = runtime.composer::send,
-                enabled = !offline && !questions.blocksTurn,
-            )
+        val colors = LocalOpenCodeColors.current
+        Surface(modifier = modifier, color = colors.bg, contentColor = colors.text) {
+            Column(Modifier.fillMaxSize()) {
+                TextButton(onClick = onBack) { Text(stringResource(Res.string.ui_back)) }
+                Text(session.title)
+                TranscriptScreen(
+                    state = transcript,
+                    modifier = Modifier.weight(1f),
+                    abortState = abort,
+                    onAbort = { runtime.transcript.abort() },
+                )
+                ComposerBar(
+                    state = composer.copy(offline = offline),
+                    onDraftChange = runtime.composer::updateDraft,
+                    onSend = runtime.composer::send,
+                    enabled = !offline && !questions.blocksTurn,
+                )
+            }
         }
     }
 }
